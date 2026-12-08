@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>גילי טארוט | רוחניות פרקטית ומשנה חיים</title>
+<meta name="description" content="גילי טארוט: קורסים, סדנאות, ייעוץ וטיפולים בתת־המודע, וקלפי המסרים מסרים מתת המודע.">
+<meta name="theme-color" content="#F7F1E6">
+<meta property="og:title" content="גילי טארוט | רוחניות פרקטית ומשנה חיים">
+<meta property="og:description" content="קורסים, סדנאות, ייעוץ וטיפולים בתת־המודע">
+<meta property="og:image" content="images/gili.jpg">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Gveret+Levin&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     צבעים וגופנים: לשנות כאן משנה את כל הדף
+     ========================================================= */
+  :root {
+    --cream: #F7F1E6;
+    --cream-deep: #EFE5D3;
+    --card: #FFFCF6;
+    --beige-line: #E4D6BC;
+    --purple: #4A3866;
+    --purple-soft: #6B5A86;
+    --purple-mist: #EDE6F2;
+    --gold: #B39256;
+    --gold-text: #846A3A;
+    --text: #3A2F48;
+    --text-soft: #5E5470;
+    --font-script: 'Gveret Levin', 'Assistant', sans-serif;
+    --font-body: 'Assistant', 'Heebo', 'Arial', sans-serif;
+    --radius: 20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--cream);
+    background-image:
+      radial-gradient(circle at 50% -10%, #FFFFFF 0%, rgba(255,255,255,0) 55%),
+      radial-gradient(circle at 100% 100%, var(--purple-mist) 0%, rgba(237,230,242,0) 45%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  a { color: inherit; }
+
+  body { overflow-x: clip; }
+  .skip-link {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--purple); color: #fff; padding: 10px 16px;
+    border-radius: 10px; z-index: 10; text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus { transform: none; }
+
+  .page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: max(28px, env(safe-area-inset-top)) 20px max(36px, env(safe-area-inset-bottom));
+  }
+
+  /* ---------- אזור עליון ---------- */
+  .hero { text-align: center; position: relative; padding-top: 8px; }
+  .hero-sky {
+    position: absolute; top: 0; left: 0; width: 100%; height: 220px;
+    pointer-events: none; color: var(--gold); opacity: .75;
+  }
+  .portrait {
+    position: relative;
+    width: 156px; height: 156px; margin: 0 auto;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(145deg, #D9C293, var(--gold) 45%, #E6D3AA);
+    box-shadow: 0 10px 30px rgba(74, 56, 102, .16);
+  }
+  .portrait img {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: 50%; border: 3px solid var(--cream);
+  }
+  .logo { width: 250px; margin: 0 auto 14px; position: relative; }
+  h1 {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.15;
+    color: var(--purple);
+    margin: 4px 0 0;
+  }
+  .tagline { margin: 16px 0 0; font-size: 18px; font-weight: 600; color: var(--purple-soft); }
+  .tags {
+    list-style: none; padding: 0; margin: 12px 0 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 0;
+    font-size: 14.5px; color: var(--gold-text); font-weight: 600;
+  }
+  .tags li + li::before { content: "·"; margin: 0 8px; color: var(--gold); }
+  .intro { margin: 14px auto 0; max-width: 380px; color: var(--text-soft); font-size: 16.5px; }
+  .intro span { display: block; }
+  .intro-lead { font-weight: 700; color: var(--purple); }
+  .intro-invite { margin-top: 4px; font-weight: 600; color: var(--purple-soft); }
+
+  /* ---------- קטגוריות ---------- */
+  .section { margin-top: 38px; }
+  .section-title {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: 30px;
+    color: var(--purple);
+    margin: 0 0 14px;
+    line-height: 1.2;
+  }
+  .section-title::before, .section-title::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(to left, transparent, var(--beige-line) 30%, var(--beige-line) 70%, transparent);
+  }
+  .section-title .star { color: var(--gold); font-size: 15px; font-family: var(--font-body); }
+
+  .stack { display: grid; gap: 14px; }
+
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--beige-line);
+    border-radius: var(--radius);
+    padding: 24px 20px 18px;
+    box-shadow: 0 2px 14px rgba(74, 56, 102, .05);
+    text-align: center;
+  }
+  /* נגיעת זהב קטנה בראש כל כרטיס */
+  .card::before {
+    content: ""; position: absolute; top: -1px; left: 50%;
+    width: 56px; height: 2px; transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .card::after {
+    content: "✦"; position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+    font-size: 12px; line-height: 1; color: var(--gold);
+    background: var(--cream); padding: 2px 6px; border-radius: 10px;
+  }
+  .product::after { display: none; }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--purple);
+    line-height: 1.35;
+  }
+  .card p { margin: 0 0 10px; color: var(--text-soft); font-size: 16px; }
+  .card .note {
+    font-size: 14.5px; color: var(--gold-text); font-weight: 600;
+    display: flex; gap: 6px; align-items: flex-start; justify-content: center;
+  }
+
+  /* אייקון זהב מעל כותרת כל קטגוריה */
+  .orn { display: flex; justify-content: center; color: var(--gold); margin-bottom: 2px; }
+  .orn svg { width: 44px; height: 44px; }
+
+  /* קלפי טארוט מאחורי התמונה */
+  .portrait-wrap { position: relative; width: 156px; margin: 0 auto; }
+  .ghost-card {
+    position: absolute; top: 14px; width: 74px; height: 124px;
+    color: var(--gold); opacity: .8;
+  }
+  .ghost-card.r { right: -48px; transform: rotate(14deg); }
+  .ghost-card.l { left: -48px; transform: rotate(-14deg); }
+  .portrait { z-index: 1; }
+
+  /* כוכבים עדינים ברקע */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='%23B99A5E'%3E%3Cpath d='M40 28c0.72 3.70 2.40 5.28 6 6-3.60 0.72-5.28 2.40-6 6-0.72-3.70-2.40-5.28-6-6 3.60-0.72 5.28-2.40 6-6z'/%3E%3Cpath d='M196 113.5c0.54 2.77 1.80 3.96 4.5 4.5-2.70 0.54-3.96 1.80-4.5 4.5-0.54-2.77-1.80-3.96-4.5-4.5 2.70-0.54 3.96-1.80 4.5-4.5z'/%3E%3Cpath d='M112 201c0.60 3.08 2.00 4.40 5 5-3.00 0.60-4.40 2.00-5 5-0.60-3.08-2.00-4.40-5-5 3.00-0.60 4.40-2.00 5-5z'/%3E%3Cpath d='M228 229c0.36 1.85 1.20 2.64 3 3-1.80 0.36-2.64 1.20-3 3-0.36-1.85-1.20-2.64-3-3 1.80-0.36 2.64-1.20 3-3z'/%3E%3Ccircle cx='160' cy='40' r='1.6'/%3E%3Ccircle cx='70' cy='140' r='1.4'/%3E%3Ccircle cx='150' cy='160' r='1.1'/%3E%3Ccircle cx='22' cy='236' r='1.3'/%3E%3Ccircle cx='240' cy='70' r='1.2'/%3E%3Ccircle cx='100' cy='90' r='1'/%3E%3C/svg%3E");
+  }
+
+  .footer-orn { color: var(--gold); display: flex; justify-content: center; margin-bottom: 4px; }
+  .footer-orn svg { width: 40px; height: 40px; }
+
+  /* כפתורים */
+  .btn-row { display: grid; gap: 10px; margin-top: 14px; }
+  .btn-row.two { grid-template-columns: 1fr 1fr; }
+  .btn-row.two .btn { padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 50px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 16.5px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.25;
+    transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease, border-color .18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn svg { width: 19px; height: 19px; flex: none; }
+  .btn-primary { background: var(--purple); color: #FFFCF6; box-shadow: 0 6px 16px rgba(74, 56, 102, .22); }
+  .btn-primary:hover { background: #3D2E56; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(74, 56, 102, .28); }
+  .btn-outline { background: transparent; color: var(--purple); border: 1.5px solid var(--purple-soft); }
+  .btn-outline:hover { background: var(--purple-mist); transform: translateY(-1px); }
+  .btn:active { transform: scale(.98); }
+
+  :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+  .btn:focus-visible { border-radius: 999px; }
+
+  /* קריאה נוספת */
+  details { margin: 2px 0 0; }
+  summary {
+    cursor: pointer; list-style: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--purple-soft); font-weight: 700; font-size: 15.5px;
+    padding: 6px 0; min-height: 44px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary .chev { transition: transform .2s ease; display: inline-block; }
+  details[open] summary .chev { transform: rotate(180deg); }
+  details[open] summary .more-label::after { content: ""; }
+  details .details-body { padding-top: 2px; }
+
+  /* כרטיס הקלפים */
+  .product { padding: 0; overflow: hidden; }
+  .product-gallery {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 0;
+    background: var(--cream-deep);
+  }
+  .product-gallery img { width: 100%; height: 210px; object-fit: cover; }
+  .product-body { padding: 18px 20px 20px; }
+  .product .subtitle { font-weight: 700; color: var(--gold-text); font-size: 15px; margin: -2px 0 8px; }
+
+  /* כרטיס הקבוצה */
+  .group-card {
+    background: linear-gradient(160deg, #F1EAF6 0%, #FBF7EE 100%);
+    border-color: #D9CCE6;
+    text-align: center;
+    padding: 24px 22px 22px;
+  }
+  .group-card .icon-circle {
+    width: 54px; height: 54px; margin: 0 auto 10px;
+    border-radius: 50%; background: var(--card);
+    border: 1px solid var(--beige-line);
+    display: grid; place-items: center; color: var(--purple);
+  }
+  .group-card .icon-circle svg { width: 26px; height: 26px; }
+
+  /* קצת עליי */
+  .about { text-align: center; }
+  .about p { font-size: 16.5px; }
+
+  footer {
+    text-align: center; margin-top: 40px;
+    font-size: 14px; color: var(--text-soft);
+  }
+  footer .sig { font-family: var(--font-script); font-size: 24px; color: var(--purple); display: block; }
+
+  /* אנימציית כניסה עדינה */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 360px) {
+    .page { padding-left: 14px; padding-right: 14px; }
+    .btn-row.two { grid-template-columns: 1fr; }
+    h1 { font-size: 36px; }
+  }
+
+  @media (min-width: 700px) {
+    .page { padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">דילוג לתוכן</a>
+
+<div class="page">
+
+  <!-- =================== אזור עליון =================== -->
+  <header class="hero">
+    <svg class="hero-sky" viewBox="0 0 440 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+      <!-- ירח -->
+      <path d="M58 52a20 20 0 1 0 22 26 16 16 0 1 1-22-26z"/>
+      <!-- כוכבים -->
+      <path d="M380 40c0.84 4.31 2.80 6.16 7 7-4.20 0.84-6.16 2.80-7 7-0.84-4.31-2.80-6.16-7-7 4.20-0.84 6.16-2.80 7-7z"/>
+      <path d="M404 96c0.48 2.46 1.60 3.52 4 4-2.40 0.48-3.52 1.60-4 4-0.48-2.46-1.60-3.52-4-4 2.40-0.48 3.52-1.60 4-4z"/>
+      <path d="M34 128c0.48 2.46 1.60 3.52 4 4-2.40 0.48-3.52 1.60-4 4-0.48-2.46-1.60-3.52-4-4 2.40-0.48 3.52-1.60 4-4z"/>
+      <path d="M352 150c0.60 3.08 2.00 4.40 5 5-3.00 0.60-4.40 2.00-5 5-0.60-3.08-2.00-4.40-5-5 3.00-0.60 4.40-2.00 5-5z"/>
+      <circle cx="96" cy="30" r="1.4" fill="currentColor" stroke="none"/>
+      <circle cx="330" cy="88" r="1.4" fill="currentColor" stroke="none"/>
+      <circle cx="70" cy="180" r="1.2" fill="currentColor" stroke="none"/>
+      <circle cx="396" cy="196" r="1.2" fill="currentColor" stroke="none"/>
+    </svg>
+
+    <img class="logo" src="images/logo.png" width="600" height="290" alt="הלוגו של גילי טארוט, כתוב בכתב יד" fetchpriority="high">
+
+    <div class="portrait-wrap">
+      <svg class="ghost-card r" viewBox="0 0 60 100" aria-hidden="true"><use href="#o-tarot-big"/></svg>
+      <svg class="ghost-card l" viewBox="0 0 60 100" aria-hidden="true"><use href="#o-tarot-big"/></svg>
+      <div class="portrait">
+        <!-- להחלפת התמונה: להחליף את הקובץ images/gili.jpg (תמונה ריבועית) -->
+        <img src="images/gili.jpg" width="440" height="440" alt="גילי, יושבת ליד שולחן עם קלפים ונרות ומחייכת">
+      </div>
+    </div>
+
+    <!-- השם כבר מופיע בלוגו, לכן הכותרת מוסתרת מהעין ונשארת לקוראי מסך ולגוגל -->
+    <h1 class="sr-only">גילי טארוט</h1>
+    <p class="tagline">רוחניות פרקטית ומשנה חיים</p>
+
+    <ul class="tags" aria-label="תחומי העשייה">
+      <li>ייעוץ והכוונה</li>
+      <li>קורסים</li>
+      <li>סדנאות</li>
+      <li>טיפולים בתת־המודע</li>
+    </ul>
+
+    <p class="intro">
+      <span class="intro-lead">מורה, יועצת ומטפלת רוחנית.</span>
+      <span>מלווה נשים לממש את מלוא הפוטנציאל שלהן דרך הבנת הדפוסים והתהליכים האישיים.</span>
+      <span class="intro-invite">מוזמנת להצטרף אליי 💜</span>
+    </p>
+  </header>
+
+  <main id="main">
+
+    <!-- =================== קורסים וסדנאות =================== -->
+    <section class="section" aria-labelledby="t-courses">
+      <div class="orn" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#o-tarot"/></svg></div>
+      <h2 class="section-title" id="t-courses"><span>קורסים וסדנאות</span></h2>
+      <div class="stack">
+
+        <article class="card reveal">
+          <h3>הקורס המקיף להכשרת מאסטריות בטארוט</h3>
+          <p>הטארוט הוא הרבה מעבר לקלפים. הוא כלי להתבוננות פנימה, לחיבור לתת־המודע ולגילוי תובנות חדשות. בקורס תלמדי להתחבר לאינטואיציה ולחבר את 78 הקלפים לסיפור שלם.</p>
+          <p class="note"><span aria-hidden="true">✦</span> מתאים גם למתחילות וגם למי שכבר למדה</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://gili7783.wixsite.com/tarot" target="_blank" rel="noopener">לפרטים והרשמה</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>קורס תקשור עם מלאכים</h3>
+          <p>מסע של למידה, התפתחות וחיבור לעולם המלאכים. בקורס תלמדי להעמיק את ההקשבה הפנימית, להתחבר לאינטואיציה ולקבל מסרים. כל מפגש משלב לימוד תיאורטי עם תרגולים חווייתיים.</p>
+          <div class="btn-row">
+            <a class="btn btn-outline" data-wa="היי גילי, אשמח לקבל פרטים על קורס תקשור עם מלאכים 😇" href="https://wa.me/972528245161" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>לפרטים בוואטסאפ</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>קורס תקשור מתקדם</h3>
+          <p>הקורס מיועד להעמקת הידע הרוחני ולחיבור גבוה לאני העליון.</p>
+          <p class="note"><span aria-hidden="true">✦</span> אינו מתאים כקורס ראשון בעולם הרוח</p>
+          <div class="btn-row">
+            <a class="btn btn-outline" data-wa="היי גילי, אשמח לקבל פרטים על קורס תקשור מתקדם 😇" href="https://wa.me/972528245161" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>לפרטים בוואטסאפ</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>סדנאות וערבי נשים</h3>
+          <p>סדנת עופרת, סדנת מטוטלת וערבי נשים חווייתיים, במועדים משתנים. אפשר לתאם ערבי מסרים, ערבי חברה ומסיבת רווקות.</p>
+          <div class="btn-row">
+            <a class="btn btn-outline" data-wa="היי גילי, אשמח לקבל פרטים על הסדנאות וערבי הנשים" href="https://wa.me/972528245161" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>לפרטים ולמועדים</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =================== ייעוץ וטיפולים =================== -->
+    <section class="section" aria-labelledby="t-sessions">
+      <div class="orn" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#o-lotus"/></svg></div>
+      <h2 class="section-title" id="t-sessions"><span>ייעוץ וטיפולים</span></h2>
+      <div class="stack">
+
+        <article class="card reveal">
+          <h3>ייעוץ אישי</h3>
+          <p>בשיחת ייעוץ תקבלי ייעוץ, הכוונה ומסרים באמצעות קלפי הטארוט, נומרולוגיה ותקשור.</p>
+          <p class="note"><span aria-hidden="true">✦</span> ייעוץ של 30, 45 או 60 דקות, או שאלה ממוקדת בוואטסאפ</p>
+          <div class="btn-row two">
+            <a class="btn btn-primary" data-wa="היי גילי, אשמח לתאם ייעוץ" href="https://wa.me/972528245161" target="_blank" rel="noopener">לתיאום ייעוץ</a>
+            <a class="btn btn-outline" data-wa="היי גילי, יש לי שאלה ממוקדת" href="https://wa.me/972528245161" target="_blank" rel="noopener">לשאלה ממוקדת</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>טיפול בתת־המודע</h3>
+          <p>מרגישה שמשהו תוקע אותך? חוזרת על אותם דפוסים, או פשוט מחפשת בהירות פנימית?</p>
+          <details>
+            <summary><span class="more-label">לקריאה נוספת</span> <span class="chev" aria-hidden="true">⌄</span></summary>
+            <div class="details-body">
+              <p>סשן בתת־המודע הוא תהליך אישי ועמוק, שבו נעקוף את רעשי הרקע ונצלול ישר לתת־המודע, במטרה לשחרר חסמים ולייצר איזון אמיתי.</p>
+              <p><strong>איך זה עובד?</strong> אני משלבת מספר כלים אנרגטיים המשלימים זה את זה: תטא הילינג, איזון חיים, טראנס, אקסס בארס וקריסטלים.</p>
+            </div>
+          </details>
+          <div class="btn-row">
+            <a class="btn btn-primary" data-wa="היי גילי, אשמח לשמוע על סשן בתת־המודע" href="https://wa.me/972528245161" target="_blank" rel="noopener">לתיאום סשן</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =================== קלפי המסרים =================== -->
+    <section class="section" aria-labelledby="t-cards">
+      <div class="orn" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#o-moon"/></svg></div>
+      <h2 class="section-title" id="t-cards"><span>קלפי המסרים שלי</span></h2>
+      <article class="card product reveal">
+        <div class="product-gallery">
+          <img src="images/cards-box.jpg" width="298" height="400" loading="lazy" alt="קופסת הקלפים מסרים מתת המודע, 74 קלפי מסרים והכוונה, עם איור כנפיים ורודות">
+          <img src="images/cards-spread.jpg" width="351" height="467" loading="lazy" alt="קלפי המסרים פרושים במניפה ליד נר דולק באבן קריסטל ורודה">
+        </div>
+        <div class="product-body">
+          <h3>מסרים מתת המודע</h3>
+          <p class="subtitle">74 קלפי מסרים והכוונה</p>
+          <p>קלפים שמבוססים על החיבור הפנימי שלך ומשקפים לך את תת־המודע. אפשר להיעזר בהם כשאת מחפשת הכוונה בנושא מסוים, או לשלוף מסר יומי מעצים.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://did.li/cards-gili" target="_blank" rel="noopener">לרכישת הקלפים</a>
+          </div>
+          <p class="note" style="margin:12px 0 0; justify-content:center;"><span aria-hidden="true">✦</span> איסוף עצמי מראשון לציון</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================== קבוצת הוואטסאפ =================== -->
+    <section class="section" aria-labelledby="t-group">
+      <div class="orn" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#o-sparkle"/></svg></div>
+      <h2 class="section-title" id="t-group"><span>מסרים ותוכן</span></h2>
+      <article class="card group-card reveal">
+        <div class="icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></div>
+        <h3>הקבוצה השקטה שלי בוואטסאפ</h3>
+        <p>קבוצה שקטה שבה אני שולחת טיפים, הכוונה יומית וחודשית, הטבות ומסרים.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://chat.whatsapp.com/Hrd3nynVebd8IW9hLK8BE6" target="_blank" rel="noopener">להצטרפות לקבוצה</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================== קצת עליי ויצירת קשר =================== -->
+    <section class="section" aria-labelledby="t-about">
+      <div class="orn" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#o-cluster"/></svg></div>
+      <h2 class="section-title" id="t-about"><span>קצת עליי</span></h2>
+      <article class="card about reveal">
+        <p>מורה, יועצת ומטפלת רוחנית, מלווה נשים כיצד לממש את מלוא הפוטנציאל ולהגיע למטרות אישיות על ידי הבנת התהליכים והדפוסים האישיים.</p>
+        <p>אני מזמינה אותך להצטרף אליי לקורסים, סדנאות, ייעוצים וטיפולים.</p>
+        <div class="btn-row two">
+          <a class="btn btn-outline" data-wa="היי גילי, הגעתי אלייך דרך דף הקישורים" href="https://wa.me/972528245161" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ</a>
+          <a class="btn btn-outline" href="https://www.instagram.com/gili_tarot/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>אינסטגרם</a>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="sig">גילי טארוט</span>
+    © <span id="year">2026</span> כל הזכויות שמורות
+  </footer>
+</div>
+
+<!-- אלמנטים בקווי זהב: קלף טארוט, קריסטל, ירח, כוכב -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="o-tarot" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="3" width="14" height="26" rx="1.6"/>
+      <rect x="11" y="5.5" width="10" height="17.5" rx=".6"/>
+      <path d="M11 25.6h10"/>
+      <circle cx="16" cy="12.5" r="2.4"/>
+      <path d="M16 7.8v1.3M16 15.9v1.3M11.8 12.5h1.3M18.9 12.5h1.3M13.1 9.6l.9.9M18 14.5l.9.9M18.9 9.6l-.9.9M14 14.5l-.9.9"/>
+      <path d="M13 20.5c1-1 2-1 3 0s2 1 3 0"/>
+    </g>
+  </symbol>
+  <symbol id="o-tarot-big" viewBox="0 0 60 100">
+    <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="56" height="96" rx="5"/>
+      <rect x="8" y="8" width="44" height="72" rx="2"/>
+      <path d="M8 86h44M8 92h44"/>
+      <path d="M30 24a10 10 0 1 0 8 14 8 8 0 1 1-8-14z"/>
+      <path d="M30 48.5c.6 4.3 2.7 6.4 7 7-4.3.6-6.4 2.7-7 7-.6-4.3-2.7-6.4-7-7 4.3-.6 6.4-2.7 7-7z"/>
+      <circle cx="18" cy="18" r=".9" fill="currentColor" stroke="none"/>
+      <circle cx="43" cy="66" r=".9" fill="currentColor" stroke="none"/>
+      <circle cx="16" cy="68" r=".7" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="o-crystal" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M16 3l6 7-2 18h-8l-2-18z"/>
+      <path d="M10 10h12M16 3v25M13.5 10l2.5 18M18.5 10L16 28"/>
+      <path d="M26 5.5c0.24 1.23 0.80 1.76 2 2-1.20 0.24-1.76 0.80-2 2-0.24-1.23-0.80-1.76-2-2 1.20-0.24 1.76-0.80 2-2z M6 16.5c0.18 0.92 0.60 1.32 1.5 1.5-0.90 0.18-1.32 0.60-1.5 1.5-0.18-0.92-0.60-1.32-1.5-1.5 0.90-0.18 1.32-0.60 1.5-1.5z"/>
+    </g>
+  </symbol>
+  <symbol id="o-lotus" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 8c2.6 2.6 3.6 6 3 9.6-.6 3.4-1.8 5.4-3 6.4-1.2-1-2.4-3-3-6.4-.6-3.6.4-7 3-9.6z"/>
+      <path d="M13.4 22.6c-2.8-.6-5.4-2.6-6.6-6.2 3.2-.4 6 .4 7.8 2.4"/>
+      <path d="M18.6 22.6c2.8-.6 5.4-2.6 6.6-6.2-3.2-.4-6 .4-7.8 2.4"/>
+      <path d="M6 24c3.4 1.6 6.6 2 10 2s6.6-.4 10-2"/>
+      <path d="M16 3c.3 1.6 1 2.3 2.6 2.6-1.6.3-2.3 1-2.6 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.3 2.3-1 2.6-2.6z"/>
+    </g>
+  </symbol>
+  <symbol id="o-moon" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 5a11 11 0 1 0 12 15 9 9 0 1 1-12-15z"/>
+      <path d="M23 4.8c0.26 1.36 0.88 1.94 2.2 2.2-1.32 0.26-1.94 0.88-2.2 2.2-0.26-1.36-0.88-1.94-2.2-2.2 1.32-0.26 1.94-0.88 2.2-2.2z M27 12.5c0.18 0.92 0.60 1.32 1.5 1.5-0.90 0.18-1.32 0.60-1.5 1.5-0.18-0.92-0.60-1.32-1.5-1.5 0.90-0.18 1.32-0.60 1.5-1.5z"/>
+    </g>
+  </symbol>
+  <symbol id="o-sparkle" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M16 3c.8 6.2 3.8 9.2 10 10-6.2.8-9.2 3.8-10 10-.8-6.2-3.8-9.2-10-10 6.2-.8 9.2-3.8 10-10z"/>
+      <path d="M25 22c0.24 1.23 0.80 1.76 2 2-1.20 0.24-1.76 0.80-2 2-0.24-1.23-0.80-1.76-2-2 1.20-0.24 1.76-0.80 2-2z M7 22.5c0.18 0.92 0.60 1.32 1.5 1.5-0.90 0.18-1.32 0.60-1.5 1.5-0.18-0.92-0.60-1.32-1.5-1.5 0.90-0.18 1.32-0.60 1.5-1.5z"/>
+    </g>
+  </symbol>
+  <symbol id="o-cluster" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M16 5l4 5-1 16h-6l-1-16z"/>
+      <path d="M12 10h8M16 5v21"/>
+      <path d="M9 13l3 3-.5 10H7l-1-9z"/>
+      <path d="M23 13l3 4-1 9h-4.5l-.5-10z"/>
+      <path d="M4 27h24"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- אייקון וואטסאפ (משמש בכל הכפתורים) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/>
+  </symbol>
+</svg>
+
+<script>
+  // ===== מספר הוואטסאפ: לשנות כאן אם המספר מתחלף =====
+  var WHATSAPP_NUMBER = '972528245161';
+
+  document.documentElement.classList.add('js');
+
+  // בונה לכל כפתור וואטסאפ קישור עם ההודעה המוכנה שכתובה ב-data-wa
+  document.querySelectorAll('[data-wa]').forEach(function (a) {
+    a.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(a.getAttribute('data-wa'));
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // כניסה עדינה של הכרטיסים בזמן גלילה
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
