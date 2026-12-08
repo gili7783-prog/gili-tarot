@@ -103,9 +103,16 @@
   .tags {
     list-style: none; padding: 0; margin: 12px 0 0;
     display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 0;
-    font-size: 14.5px; color: var(--gold-text); font-weight: 600;
+    font-size: 16.5px; color: var(--gold-text); font-weight: 600;
   }
   .tags li + li::before { content: "·"; margin: 0 8px; color: var(--gold); }
+  /* בטלפון התגיות מתחלקות לשתי שורות מאוזנות */
+  .tags .br { display: none; }
+  .tags .br::before { content: none !important; }
+  @media (max-width: 520px) {
+    .tags .br { display: block; flex-basis: 100%; height: 4px; }
+    .tags .br + li::before { content: none; }
+  }
   .intro { margin: 14px auto 0; max-width: 380px; color: var(--text-soft); font-size: 16.5px; }
   .intro span { display: block; }
   .intro-lead { font-weight: 700; color: var(--purple); }
@@ -242,7 +249,7 @@
   }
   .product-gallery img { width: 100%; height: 210px; object-fit: cover; }
   .product-body { padding: 18px 20px 20px; }
-  .product .subtitle { font-weight: 700; color: var(--gold-text); font-size: 15px; margin: -2px 0 8px; }
+  .card .subtitle { font-weight: 700; color: var(--gold-text); font-size: 15px; margin: -2px 0 8px; }
 
   /* כרטיס הקבוצה */
   .group-card {
@@ -329,6 +336,7 @@
     <ul class="tags" aria-label="תחומי העשייה">
       <li>ייעוץ והכוונה</li>
       <li>קורסים</li>
+      <li class="br" aria-hidden="true"></li>
       <li>סדנאות</li>
       <li>טיפולים בתת־המודע</li>
     </ul>
@@ -349,7 +357,8 @@
       <div class="stack">
 
         <article class="card reveal">
-          <h3>הקורס המקיף להכשרת מאסטריות בטארוט</h3>
+          <h3>קורס טארוט</h3>
+          <p class="subtitle">הקורס המקיף להכשרת מאסטריות בטארוט</p>
           <p>הטארוט הוא הרבה מעבר לקלפים. הוא כלי להתבוננות פנימה, לחיבור לתת־המודע ולגילוי תובנות חדשות. בקורס תלמדי להתחבר לאינטואיציה ולחבר את 78 הקלפים לסיפור שלם.</p>
           <p class="note"><span aria-hidden="true">✦</span> מתאים גם למתחילות וגם למי שכבר למדה</p>
           <div class="btn-row">
